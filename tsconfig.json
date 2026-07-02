@@ -1,7 +1,27 @@
 {
   "extends": "./tsconfig.base.json",
-  "files": [],
-  "references": [
-    { "path": "./packages/proto" }
+  "compilerOptions": {
+    "noEmit": true,
+    "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@lesearch/cli": ["packages/cli/src/index.ts"],
+      "@lesearch/core": ["packages/core/src/index.ts"],
+      "@lesearch/gateway": ["packages/gateway/src/index.ts"],
+      "@lesearch/inference": ["packages/inference/src/index.ts"],
+      "@lesearch/memory": ["packages/memory/src/client.ts"],
+      "@lesearch/proto": ["packages/proto/src/index.ts"],
+      "@lesearch/proto/status": ["packages/proto/src/status.ts"],
+      "@lesearch/telemetry": ["packages/telemetry/src/index.ts"]
+    }
+  },
+  "include": [
+    "packages/*/src/**/*.ts",
+    "packages/*/test/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
   ]
 }

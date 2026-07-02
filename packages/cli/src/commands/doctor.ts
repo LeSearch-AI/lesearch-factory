@@ -8,7 +8,7 @@ import type { Effects } from "../effects";
 import { formatReport } from "../output";
 
 /** Ports the core stack needs free before `lesearch up`. */
-const REQUIRED_PORTS = [7700, 7777, 5432] as const;
+const REQUIRED_PORTS = [7700, 55432] as const;
 
 /**
  * Preflight checks: docker daemon reachable, required ports free, install dir

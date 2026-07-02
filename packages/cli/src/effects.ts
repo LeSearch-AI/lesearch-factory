@@ -43,7 +43,7 @@ export interface Effects {
 }
 
 const GATEWAY_URL = "http://localhost:7700";
-const WEBUI_URL = "http://localhost:7777";
+const WEBUI_URL = GATEWAY_URL;
 const STATUS_URL = `${GATEWAY_URL}/status`;
 const DATA_VOLUME = "lesearch-postgres-data";
 

@@ -28,4 +28,22 @@ describe("runDoctor", () => {
     expect(effects.logs.join("\n")).toContain("ports");
     expect(effects.logs.join("\n")).toContain("install_dir");
   });
+
+  test("checks the compose host ports, not default postgres or removed webui ports", async () => {
+    const effects = createFakeEffects({
+      writablePaths: ["/repo/bin"],
+      portFreeByNumber: {
+        5432: false,
+        55432: false,
+        7777: false,
+      },
+    });
+    const exitCode = await runDoctor(effects);
+    expect(exitCode).not.toBe(0);
+    expect(effects.calls).toContainEqual({ kind: "portIsFree", port: 7700 });
+    expect(effects.calls).toContainEqual({ kind: "portIsFree", port: 55432 });
+    expect(effects.calls).not.toContainEqual({ kind: "portIsFree", port: 5432 });
+    expect(effects.calls).not.toContainEqual({ kind: "portIsFree", port: 7777 });
+    expect(effects.logs.join("\n")).toContain("55432");
+  });
 });

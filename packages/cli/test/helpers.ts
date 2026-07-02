@@ -78,7 +78,7 @@ export function createFakeEffects(
       dataVolume: "lesearch-postgres-data",
       gatewayUrl: "http://localhost:7700",
       statusUrl: "http://localhost:7700/status",
-      webUiUrl: "http://localhost:7777",
+      webUiUrl: "http://localhost:7700",
       installDir: "/repo/bin",
     },
     async portIsFree(port) {

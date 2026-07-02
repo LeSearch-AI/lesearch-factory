@@ -20,7 +20,7 @@ typecheck:
 # Bring the core stack up (gateway + postgres + webui)
 up:
     docker compose up -d
-    @echo "LeSearch up. WebUI: http://localhost:7777  Gateway: http://localhost:7700"
+    @echo "LeSearch up. WebUI: http://localhost:7700  Gateway: http://localhost:7700"
 
 # Tear the stack down
 down:

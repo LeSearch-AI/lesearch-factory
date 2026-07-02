@@ -10,9 +10,8 @@ import {
 
 describe("status enum", () => {
   test("exposes exactly the five typed statuses", () => {
-    expect([...STATUS_VALUES].sort()).toEqual(
-      ["degraded", "not_configured", "ok", "unavailable", "unknown"].sort(),
-    );
+    const expected: ComponentStatus[] = ["degraded", "not_configured", "ok", "unavailable", "unknown"];
+    expect([...STATUS_VALUES].sort()).toEqual(expected.sort());
   });
 
   test("ok maps to numeric code 0; others are non-zero", () => {

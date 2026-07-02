@@ -20,34 +20,46 @@
   .brand{font-family:var(--mono);font-size:20px;letter-spacing:-.01em}
   .brand b{font-weight:600}
   .tag{color:var(--text-3);font-size:13px}
+  .toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .overall{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:14px;padding:7px 14px;border:1px solid var(--border-strong);border-radius:6px;background:var(--surface-1)}
   .btn{font-family:var(--mono);font-size:13px;background:var(--text-1);color:var(--bg);border:none;border-radius:6px;padding:8px 14px;cursor:pointer}
+  .btn:focus-visible{outline:2px solid var(--alert);outline-offset:3px}
   .btn:active{opacity:.85}
   .run{background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:12px 14px}
   .run .rid{font-family:var(--mono);font-size:12px;color:var(--text-3);margin-bottom:8px}
+  .run .objective{color:var(--text-2);font-size:13px;margin-bottom:8px}
+  .run .state{font-family:var(--mono);font-size:12px;color:var(--text-3);margin-bottom:8px}
   .sess{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:12.5px;padding:3px 0}
   .sess .nm{color:var(--text-2)}
   .running .stt{color:var(--text-1)} .succeeded .stt{color:var(--text-1)} .failed .stt{color:var(--alert)} .pending .stt{color:var(--text-3)}
   h2{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--text-3);font-weight:600;margin:28px 0 14px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:12px}
   .card{background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:14px 16px}
-  .card .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .card .row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
   .name{font-family:var(--mono);font-size:14px;color:var(--text-1)}
-  .st{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;color:var(--text-2)}
-  .dot{width:8px;height:8px;border-radius:99px;display:inline-block;background:var(--text-3)}
+  .st{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;color:var(--text-2);overflow-wrap:anywhere}
+  .dot{width:8px;height:8px;border-radius:99px;display:inline-block;flex:0 0 auto;background:var(--text-3)}
   .ok .dot{background:var(--text-1)} .ok .st{color:var(--text-1)}
   .degraded .dot,.unavailable .dot,.unknown .dot{background:var(--alert)} .degraded .st,.unavailable .st,.unknown .st{color:var(--alert)}
   .not_configured .dot{background:transparent;border:1px solid var(--border-strong)} .not_configured .st{color:var(--text-3)}
   .code{color:var(--text-3);font-family:var(--mono);font-size:11px;margin-top:6px}
   .hint{color:var(--text-3);font-size:12px;margin-top:6px}
   .events{background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:0;overflow:hidden}
-  .events .line{font-family:var(--mono);font-size:12.5px;color:var(--text-2);padding:8px 14px;border-top:1px solid var(--border);display:flex;gap:12px}
+  .events .line{font-family:var(--mono);font-size:12.5px;color:var(--text-2);padding:8px 14px;border-top:1px solid var(--border);display:grid;grid-template-columns:160px 150px minmax(0,1fr);gap:12px}
   .events .line:first-child{border-top:none}
-  .events .t{color:var(--text-3)} .events .ev{color:var(--text-1)}
+  .events .t{color:var(--text-3)} .events .ev{color:var(--text-1)} .events .msg{overflow-wrap:anywhere}
   .empty{color:var(--text-3);font-family:var(--mono);font-size:12.5px;padding:14px}
   footer{margin-top:36px;color:var(--text-3);font-size:12px;font-family:var(--mono)}
   .pulse{width:7px;height:7px;border-radius:99px;background:var(--text-1);display:inline-block;animation:p 2s infinite}
   @keyframes p{0%,100%{opacity:.35}50%{opacity:1}}
+  @media (max-width:520px){
+    body{padding:20px 14px 56px}
+    header{align-items:flex-start}
+    .toolbar{width:100%}
+    .overall,.btn{width:100%;justify-content:center}
+    .card .row,.sess{align-items:flex-start;flex-direction:column;gap:4px}
+    .events .line{grid-template-columns:1fr;gap:2px}
+  }
 </style>
 </head>
 <body>
@@ -57,20 +69,28 @@
       <div class="brand"><b>lesearch</b> · mission control</div>
       <div class="tag">Less Search, More Agents.</div>
     </div>
-    <div style="display:flex;align-items:center;gap:12px">
+    <div class="toolbar">
       <button id="demo" class="btn">▶ start demo run</button>
       <div id="overall" class="overall"><span class="pulse"></span> connecting…</div>
     </div>
   </header>
 
-  <h2>Components</h2>
-  <div id="components" class="grid"><div class="empty">loading status…</div></div>
+  <main>
+    <section aria-labelledby="components-title">
+      <h2 id="components-title">Components</h2>
+      <div id="components" class="grid" aria-live="polite"><div class="empty">loading status…</div></div>
+    </section>
 
-  <h2>Runs</h2>
-  <div id="runs" class="grid"><div class="empty">no runs yet — start one ▶</div></div>
+    <section aria-labelledby="runs-title">
+      <h2 id="runs-title">Runs</h2>
+      <div id="runs" class="grid" aria-live="polite"><div class="empty">loading runs…</div></div>
+    </section>
 
-  <h2>Live events</h2>
-  <div id="events" class="events"><div class="empty">waiting for events…</div></div>
+    <section aria-labelledby="events-title">
+      <h2 id="events-title">Live events</h2>
+      <div id="events" class="events" aria-live="polite"><div class="empty">waiting for events…</div></div>
+    </section>
+  </main>
 
   <footer id="foot">gateway: <span id="gw">—</span></footer>
 </div>
@@ -83,6 +103,9 @@ const elEvents = document.getElementById('events');
 const events = [];
 
 function dot(){ return '<span class="dot"></span>'; }
+function esc(value){
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
 
 async function poll(){
   try{
@@ -91,11 +114,11 @@ async function poll(){
     elOverall.className = 'overall ' + b.overall;
     elOverall.innerHTML = dot() + '<span class="st">overall: ' + b.overall + '</span>';
     elComp.innerHTML = b.components.map(c =>
-      '<div class="card ' + c.status + '">' +
-        '<div class="row"><span class="name">' + c.component + '</span>' +
-        '<span class="st">' + dot() + c.status + '</span></div>' +
-        '<div class="code">code ' + c.code + '</div>' +
-        (c.hint ? '<div class="hint">' + c.hint + '</div>' : '') +
+      '<div class="card ' + esc(c.status) + '">' +
+        '<div class="row"><span class="name">' + esc(c.component) + '</span>' +
+        '<span class="st">' + dot() + esc(c.status) + '</span></div>' +
+        '<div class="code">code ' + esc(c.code) + '</div>' +
+        (c.hint ? '<div class="hint">' + esc(c.hint) + '</div>' : '') +
       '</div>'
     ).join('');
     document.getElementById('gw').textContent = GW + ' · ok';
@@ -109,24 +132,51 @@ async function poll(){
 function renderEvents(){
   if(!events.length){ elEvents.innerHTML = '<div class="empty">waiting for events…</div>'; return; }
   elEvents.innerHTML = events.slice(-40).reverse().map(e =>
-    '<div class="line"><span class="t">' + (e.ts||'').replace('T',' ').replace('Z','') + '</span>' +
-    '<span class="ev">' + e.type + '</span>' +
-    '<span>' + (e.run_id||'') + (e.agent_id? ' / '+e.agent_id : '') + '</span></div>'
+    '<div class="line"><span class="t">' + esc((e.ts||'').replace('T',' ').replace('Z','')) + '</span>' +
+    '<span class="ev">' + esc(e.type) + '</span>' +
+    '<span class="msg">' + eventMessage(e) + '</span></div>'
   ).join('');
+}
+
+function eventMessage(e){
+  const subject = esc((e.run_id||'') + (e.agent_id? ' / '+e.agent_id : ''));
+  const detail = e.msg ? ' — ' + esc(e.msg) : e.exit_code !== undefined ? ' — exit ' + esc(e.exit_code) : '';
+  return subject + detail;
 }
 
 // --- live runs, driven by the event stream -------------------------------
 const elRuns = document.getElementById('runs');
-const runs = new Map(); // run_id -> { sessions: Map<agent_id,state> }
+const runs = new Map(); // run_id -> { objective, state, sessions: Map<agent_id,state> }
 
-function ensureRun(id){ if(!runs.has(id)) runs.set(id,{sessions:new Map()}); return runs.get(id); }
+function ensureRun(id){
+  if(!runs.has(id)) runs.set(id,{objective:'',state:'running',sessions:new Map()});
+  return runs.get(id);
+}
+
+async function loadRuns(){
+  try{
+    const r = await fetch(GW + '/runs', {cache:'no-store'});
+    const b = await r.json();
+    for(const run of (b.runs || [])){
+      const existing = ensureRun(run.run_id);
+      existing.objective = run.objective || existing.objective || '';
+      existing.state = run.state || existing.state || 'unknown';
+      existing.sessions = new Map((run.sessions || []).map(s => [s.agent_id, s.state]));
+    }
+    renderRuns();
+  }catch(e){
+    if(!runs.size) elRuns.innerHTML = '<div class="empty">runs unavailable</div>';
+  }
+}
 
 function renderRuns(){
   if(!runs.size){ elRuns.innerHTML = '<div class="empty">no runs yet — start one ▶</div>'; return; }
   elRuns.innerHTML = [...runs.entries()].reverse().map(([id,r])=>
-    '<div class="run"><div class="rid">'+id+'</div>'+
+    '<div class="run '+esc(r.state)+'"><div class="rid">'+esc(id)+'</div>'+
+    (r.objective ? '<div class="objective">'+esc(r.objective)+'</div>' : '') +
+    '<div class="state">run: '+esc(r.state)+'</div>' +
     [...r.sessions.entries()].map(([aid,st])=>
-      '<div class="sess '+st+'"><span class="nm">'+aid+'</span><span class="stt">● '+st+'</span></div>'
+      '<div class="sess '+esc(st)+'"><span class="nm">'+esc(aid)+'</span><span class="stt">● '+esc(st)+'</span></div>'
     ).join('')+'</div>'
   ).join('');
 }
@@ -135,6 +185,10 @@ function handleEvent(e){
   events.push(e); renderEvents();
   if(!e.run_id) return;
   const r = ensureRun(e.run_id);
+  if(e.objective) r.objective = e.objective;
+  if(e.type==='run.started') r.state = 'running';
+  else if(e.type==='run.succeeded') r.state = 'succeeded';
+  else if(e.type==='run.failed') r.state = 'failed';
   if(e.type==='session.started') r.sessions.set(e.agent_id,'running');
   else if(e.type==='session.succeeded') r.sessions.set(e.agent_id,'succeeded');
   else if(e.type==='session.failed') r.sessions.set(e.agent_id,'failed');
@@ -143,8 +197,17 @@ function handleEvent(e){
 
 try{
   const es = new EventSource(GW + '/events');
-  es.onmessage = (m)=>{ try{ handleEvent(JSON.parse(m.data)); }catch{} };
-}catch(e){}
+  es.onopen = ()=>{ loadRuns(); };
+  es.onmessage = (m)=>{
+    try{
+      handleEvent(JSON.parse(m.data));
+    }catch(error){
+      handleEvent({type:'event.parse_failed', ts:new Date().toISOString(), msg:String(error)});
+    }
+  };
+}catch(error){
+  handleEvent({type:'events.connect_failed', ts:new Date().toISOString(), msg:String(error)});
+}
 
 // --- demo run button ------------------------------------------------------
 document.getElementById('demo').addEventListener('click', async ()=>{
@@ -157,10 +220,13 @@ document.getElementById('demo').addEventListener('click', async ()=>{
         { agent_id: 'flaky',    kind: 'demo', command: 'sh', args: ['-c','echo trying; sleep 1; exit 1'] }
       ]
     })});
-  }catch(e){}
+    await loadRuns();
+  }catch(error){
+    handleEvent({type:'run.submit_failed', ts:new Date().toISOString(), msg:String(error)});
+  }
 });
 
-poll(); setInterval(poll, 2000);
+poll(); loadRuns(); setInterval(poll, 2000);
 </script>
 </body>
 </html>

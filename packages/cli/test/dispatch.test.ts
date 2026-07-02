@@ -16,6 +16,7 @@ describe("runCli", () => {
     const exitCode = await runCli(["up"], effects);
     expect(exitCode).toBe(0);
     expect(effects.calls).toContainEqual({ kind: "docker.compose", args: ["up", "-d"] });
+    expect(effects.logs.join("\n")).toContain("WebUI:    http://localhost:7700");
   });
 
   test("routes down through docker compose down", async () => {

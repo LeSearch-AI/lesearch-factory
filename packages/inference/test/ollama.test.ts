@@ -19,7 +19,7 @@ function jsonResponse(body: unknown, init?: ResponseInit): Response {
 function createRecordingFetch(response: Response | Promise<Response>) {
   const calls: FetchCall[] = [];
 
-  const fetchStub: typeof fetch = async (input, init) => {
+  const fetchStub = async (input: string | URL | Request, init?: RequestInit) => {
     const bodyText =
       typeof init?.body === "string"
         ? init.body
@@ -30,7 +30,7 @@ function createRecordingFetch(response: Response | Promise<Response>) {
     calls.push({
       body: bodyText ? JSON.parse(bodyText) : undefined,
       method: init?.method,
-      url: typeof input === "string" ? input : input.url,
+      url: input instanceof Request ? input.url : input.toString(),
     });
 
     return await response;

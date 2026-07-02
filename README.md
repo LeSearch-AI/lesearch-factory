@@ -17,7 +17,7 @@ curl -fsSL https://lesearch.ai/install | sh
 lesearch up
 ```
 
-That's it. One install, one command, a mission-control WebUI at `http://localhost:7777`.
+That's it. One install, one command, a mission-control WebUI at `http://localhost:7700`.
 
 ## Why
 

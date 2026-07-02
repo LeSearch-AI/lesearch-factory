@@ -6,16 +6,17 @@ const DEFAULT_BASE_URL = "http://localhost:11434";
 
 type OllamaBackendOptions = {
   baseUrl?: string;
-  fetch?: typeof fetch;
+  fetch?: FetchLike;
 };
 
 type JsonObject = Record<string, unknown>;
+type FetchLike = (input: string | URL | Request, init?: RequestInit) => Promise<Response>;
 
 export class OllamaBackend implements InferenceBackend {
   readonly name = "ollama";
 
   private readonly baseUrl: string;
-  private readonly fetchImpl: typeof fetch;
+  private readonly fetchImpl: FetchLike;
   private loadedModel?: string;
 
   constructor(options: OllamaBackendOptions = {}) {

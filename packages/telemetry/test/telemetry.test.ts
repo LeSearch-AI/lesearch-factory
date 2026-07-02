@@ -99,8 +99,8 @@ describe("@lesearch/telemetry", () => {
     properties.code = "not-top-level";
     properties.secret = "not-top-level";
     properties.apiKey = "not-top-level";
-    properties.constructor = "drop-me";
-    properties.prototype = "drop-me-too";
+    properties["constructor"] = "drop-me";
+    properties["prototype"] = "drop-me-too";
     properties.nested = { nope: true };
     properties.list = [1, 2, 3];
     properties.fn = () => "nope";
